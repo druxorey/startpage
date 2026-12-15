@@ -19,24 +19,26 @@
 	--drx-color-comment: #6272A4;
 	--drx-color-accent: #BD93F9;
 	--drx-color-focus: #FF79C6;
+	--drx-color-shadow: rgba(0, 0, 0, 0.45);
 
 	--drx-font-main: 'Hack', monospace;
+	--drx-text-base: 1rem;
+	--drx-text-md:   1.15rem;
+	--drx-text-lg:   1.25rem;
+	--drx-text-xl:   2.4rem;
 	--drx-motion-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 	--drx-transition-fast: 0.15s ease;
 	--drx-transition-normal: 0.25s ease;
 
 	--drx-size-bar-height: 52px;
-	--drx-size-border-width: 1px;
 	--drx-radius-pill: 32px;
 	--drx-radius-card: 16px;
 	--drx-radius-element: 8px;
 
 	--drx-border-subtle: 1px solid var(--drx-color-overlay);
-	--drx-border-highlight: 1px solid var(--drx-color-highlight);
 
 	--drx-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.4);
 	--drx-shadow-card-hover: 0 8px 24px color-mix(in srgb, var(--drx-color-accent) 15%, transparent), 0 12px 28px rgba(0, 0, 0, 0.45);
-	--drx-shadow-dropdown: 0 8px 24px color-mix(in srgb, var(--drx-color-surface) 15%, transparent), 0 12px 28px rgba(0, 0, 0, 0.25);
 	--drx-shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
@@ -51,10 +53,7 @@ body {
 	color: var(--drx-color-text);
 	font-family: var(--drx-font-main);
 	min-height: 100vh;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	padding: 2rem;
+	padding: 1.25rem 2rem;
 	overflow-x: hidden;
 	transition: var(--drx-motion-smooth);
 }
@@ -71,10 +70,11 @@ ul {
 
 .dashboard-container {
 	display: grid;
-	grid-template-columns: 2fr 1.15fr;
-	gap: 3.5rem;
+	grid-template-columns: 2.05fr 1fr;
+	gap: 2.5rem;
 	width: 100%;
-	max-width: 1070px;
+	max-width: 1140px;
+	height: 800px;
 	align-items: stretch;
 }
 
@@ -82,30 +82,31 @@ ul {
 	.dashboard-container {
 		gap: 2rem;
 	}
-	.bookmark-grid {
-		padding: 0rem 0rem 0rem 1.5rem !important;
-		gap: 2.5rem 2rem !important;
+
+	.content-card {
+		padding: 2.25rem;
 	}
 }
 
 @media (max-width: 930px) {
-	.dashboard-container {
-		grid-template-columns: 1fr;
-		max-width: 650px;
-		gap: 1.5rem;
-	}
-	
 	body {
 		align-items: flex-start;
 		padding: 4rem 1.5rem;
 	}
-	
+
+	.dashboard-container {
+		grid-template-columns: 1fr;
+		max-width: 680px;
+		height: auto;
+		gap: 1.5rem;
+	}
+
 	.image-frame {
-		display: none !important;
+		display: none;
 	}
 
 	.sidebar-panel {
-		height: auto !important;
+		height: auto;
 	}
 }
 
@@ -115,17 +116,19 @@ ul {
 	}
 
 	.content-card {
-		background-color: transparent !important;
-		box-shadow: none !important;
-		padding: 1rem 0 !important;
+		background-color: transparent;
+		border-color: transparent;
+		box-shadow: none;
+		padding: 1rem 0;
 	}
-	
-	.bookmark-grid {
-		gap: 2rem !important;
+
+	.sections-layout,
+	.grid.cols-3 {
+		grid-template-columns: 1fr;
 	}
 
 	.homelab-preview-box {
-		background-color: var(--drx-color-overlay) !important;
-		border: 1px solid var(--drx-color-highlight);
+		background-color: var(--drx-color-overlay);
+		border-color: var(--drx-color-highlight);
 	}
 }

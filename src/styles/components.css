@@ -1,21 +1,81 @@
 /* ==========================================================================
-   1. DASHBOARD CORE CONTAINER CARD
+   1. COMPOSABLE PRIMITIVES (SURFACES, RADII, LAYOUTS, BUTTONS)
    ========================================================================== */
-.content-card {
+.surface {
 	background-color: var(--drx-color-surface);
 	border: var(--drx-border-subtle);
-	border-radius: var(--drx-radius-card);
-	padding: 5rem;
-	gap: 2rem;
-	display: flex;
-	flex-direction: column;
 	box-shadow: var(--drx-shadow-card);
-	transition: border-color var(--drx-transition-normal), box-shadow var(--drx-transition-normal);
+	transition: border-color var(--drx-transition-normal), box-shadow var(--drx-transition-normal), transform var(--drx-transition-normal);
 }
 
-.content-card:hover {
+.surface-interactive:hover {
 	border-color: color-mix(in srgb, var(--drx-color-accent) 35%, transparent);
 	box-shadow: var(--drx-shadow-card-hover);
+}
+
+.surface-overlay {
+	background-color: var(--drx-color-overlay);
+	border: 1px solid var(--drx-color-highlight);
+}
+
+.radius-card { border-radius: var(--drx-radius-card); }
+.radius-pill { border-radius: var(--drx-radius-pill); }
+.radius-sm { border-radius: var(--drx-radius-element); }
+
+.flex-row {
+	display: flex;
+	align-items: center;
+}
+
+.flex-col {
+	display: flex;
+	flex-direction: column;
+}
+
+.flex-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.flex-between {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.grid {
+	display: grid;
+	gap: 0.4rem;
+	grid-template-columns: repeat(var(--grid-cols, 1), minmax(0, 1fr));
+}
+
+.cols-2 { --grid-cols: 2; }
+.cols-3 { --grid-cols: 3; }
+
+.icon-btn {
+	background: none;
+	border: none;
+	color: var(--drx-color-deactivate);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: var(--drx-motion-smooth);
+}
+
+.icon-btn:hover {
+	color: var(--drx-color-accent);
+}
+
+/* ==========================================================================
+   2. DASHBOARD CORE CONTAINER CARD
+   ========================================================================== */
+.content-card {
+	padding: 3rem;
+	justify-content: flex-start;
+	gap: 1.75rem;
+	height: 100%;
 }
 
 .card-header {
@@ -23,24 +83,20 @@
 }
 
 .greeting-title {
-	font-size: 2.25rem;
+	font-size: var(--drx-text-xl);
 	font-weight: bold;
-	margin-bottom: 1rem;
+	margin-bottom: 0.65rem;
 }
 
 .datetime-text {
-	font-size: 1.25rem;
+	font-size: var(--drx-text-lg);
 	font-weight: bold;
 	color: var(--drx-color-accent);
 }
 
 /* ==========================================================================
-   2. INTERACTIVE SEARCH BAR SYSTEM
+   3. SIMPLIFIED SEARCH BAR
    ========================================================================== */
-.search-wrapper {
-	position: relative;
-}
-
 .search-input-container {
 	position: relative;
 	width: 100%;
@@ -54,22 +110,21 @@
 	color: var(--drx-color-deactivate);
 	pointer-events: none;
 	transition: var(--drx-motion-smooth);
-	z-index: 2;
 }
 
 .search-field {
 	width: 100%;
 	height: var(--drx-size-bar-height);
 	padding: 0 1.25rem 0 3.25rem;
-	background-color: var(--drx-color-overlay);
-	border: 1px solid var(--drx-color-highlight);
-	border-radius: var(--drx-radius-pill);
 	color: var(--drx-color-text);
 	font-family: var(--drx-font-main);
-	font-size: 1.15rem;
-	text-align: left;
+	font-size: var(--drx-text-base);
 	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 	transition: border-color var(--drx-transition-fast), background-color var(--drx-transition-fast), box-shadow var(--drx-transition-fast);
+}
+
+.search-field::placeholder {
+	color: var(--drx-color-deactivate);
 }
 
 .search-field:hover {
@@ -84,187 +139,90 @@
 				0 4px 16px color-mix(in srgb, var(--drx-color-accent) 20%, transparent);
 }
 
-.search-field:focus + .search-field-icon {
-	color: var(--drx-color-accent);
-}
-
 .search-field:focus::placeholder {
 	color: var(--drx-color-highlight);
 }
 
-.search-field::placeholder {
-	color: var(--drx-color-deactivate);
+.search-field:focus + .search-field-icon {
+	color: var(--drx-color-accent);
 }
 
-.search-field.has-prefix {
-	border-color: var(--drx-color-focus) !important;
+.search-field.has-prefix,
+.search-field.has-prefix:hover,
+.search-field.has-prefix:focus {
+	border-color: var(--drx-color-focus);
 	background-color: var(--drx-color-base);
 	box-shadow: 0 0 0 1px var(--drx-color-focus),
-				0 0 14px color-mix(in srgb, var(--drx-color-focus) 35%, transparent) !important;
+				0 0 14px color-mix(in srgb, var(--drx-color-focus) 35%, transparent);
 }
 
-.suggestions-overlay.prefix-mode {
-	background-color: var(--drx-color-focus);
-	border: 1px solid var(--drx-color-focus);
-	box-shadow: 0 8px 24px color-mix(in srgb, var(--drx-color-focus) 30%, transparent),
-	            0 12px 32px rgba(0, 0, 0, 0.5);
+.search-field.has-prefix + .search-field-icon {
+	color: var(--drx-color-focus);
 }
 
-.prefix-indicator {
-	padding: 0.85rem 1.5rem;
-	font-size: 1.05rem;
-	color: var(--drx-color-base);
-	font-family: var(--drx-font-main);
-	font-weight: 500;
-	letter-spacing: -0.3px;
+/* ==========================================================================
+   4. HOMELAB SERVICE SECTIONS & CARDS
+   ========================================================================== */
+.sections-layout {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2.25rem 0.5rem;
 }
 
-.prefix-indicator strong {
-	font-weight: bold;
+.service-section {
+	gap: 0.75rem;
+	min-width: 0;
 }
 
-.search-ghost {
-	position: absolute;
-	left: 0;
-	top: 0;
-	width: 100%;
-	height: 100%;
-	padding: 0 1.25rem 0 3.25rem;
-	display: flex;
-	align-items: center;
-	font-family: var(--drx-font-main);
-	font-size: 1.15rem;
-	color: transparent;
-	pointer-events: none;
-	white-space: pre;
-	z-index: 1;
+.section-full {
+	grid-column: 1 / -1;
 }
 
-.search-ghost span {
-	color: var(--drx-color-deactivate);
-	opacity: 0.5;
+.section-title {
+	font-size: var(--drx-text-md);
+	font-weight: 600;
+	color: var(--drx-color-accent);
 }
 
-.suggestions-overlay {
-	position: absolute;
-	top: 100%;
-	left: 0;
-	width: 100%;
-	background-color: var(--drx-color-overlay);
-	border: 1px solid var(--drx-color-highlight);
-	border-radius: var(--drx-radius-element);
-	box-shadow: var(--drx-shadow-dropdown);
-	z-index: 1000;
-	display: none;
-	overflow: hidden;
-	margin-top: 1rem;
-	transform-origin: top center;
-}
-
-.suggestions-overlay[style*="display: block"] {
-	animation: dropdownReveal 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes dropdownReveal {
-	from {
-		opacity: 0;
-		transform: scaleY(0.95) translateY(-5px);
-	}
-	to {
-		opacity: 1;
-		transform: scaleY(1) translateY(0);
-	}
-}
-
-.suggestion-item {
-	padding: 0.8rem 1.25rem;
-	font-size: 1.05rem;
-	color: var(--drx-color-text);
+.service-card {
+	padding: 0.45rem 0.55rem;
+	gap: 0.35rem;
+	min-width: 0;
 	cursor: pointer;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	transition: background-color 0.15s ease;
 }
 
-.suggestion-item:hover {
-	background-color: var(--drx-color-highlight);
+.service-card:hover {
+	border-color: var(--drx-color-accent);
+	transform: translateY(-1px);
 }
 
-.suggestion-item.active {
-	background-color: var(--drx-color-accent);
-	color: var(--drx-color-base);
-	border-radius: var(--drx-radius-element);
-	box-shadow: 0 0 4px color-mix(in srgb, var(--drx-color-accent) 80%, transparent),
-				0 0 12px color-mix(in srgb, var(--drx-color-accent) 30%, transparent);
+.service-icon {
+	flex-shrink: 0;
+	color: var(--drx-color-accent);
+	transition: var(--drx-motion-smooth);
 }
 
-.suggestion-url {
-	font-size: 0.75rem;
-	color: var(--drx-color-deactivate);
-	max-width: 50%;
+.service-name {
+	font-size: var(--drx-text-base);
+	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
-	white-space: nowrap;
+}
+
+/* Shared online/offline states for both service cards and core bar links */
+.service-link.is-offline {
+	opacity: 0.45;
+	cursor: pointer;
+}
+
+.service-link.is-offline:hover {
+	opacity: 0.85;
 }
 
 /* ==========================================================================
-   3. BOOKMARKS SECTIONS & LISTS GRID
-   ========================================================================== */
-.bookmark-grid {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 2.5rem 4rem;
-	padding: 0rem 1rem 0rem 3rem;
-	transition: var(--drx-motion-smooth), padding 0.4s ease, gap 0.4s ease;
-}
-
-.bookmark-category {
-	display: flex;
-	flex-direction: column;
-}
-
-.category-title {
-	font-weight: normal;
-	color: var(--drx-color-accent);
-	margin-bottom: 1.25rem;
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	font-size: 1.25rem;
-	font-weight: 600;
-}
-
-.category-icon {
-	color: var(--drx-color-comment);
-	opacity: 0.8;
-}
-
-.bookmark-list {
-	padding-left: 1rem;
-}
-
-.bookmark-list li {
-	margin-bottom: 0.6rem;
-	line-height: 1.15rem;
-}
-
-.bookmark-list a {
-	color: var(--drx-color-text);
-	font-size: 1.15rem;
-}
-
-.bookmark-list a:hover {
-	color: var(--drx-color-accent);
-	padding-left: 4px;
-}
-
-/* ==========================================================================
-   4. SIDEBAR PANEL Components (RIGHT SIDE)
+   5. SIDEBAR PANEL (IMAGE + LXC-CORE BAR)
    ========================================================================== */
 .sidebar-panel {
-	display: flex;
-	flex-direction: column;
 	justify-content: space-between;
 	height: 100%;
 	gap: 1.5rem;
@@ -273,154 +231,80 @@
 .image-frame {
 	position: relative;
 	width: 100%;
-	flex-grow: 1;
-	border: var(--drx-border-subtle);
-	border-radius: var(--drx-radius-card);
+	min-height: 0;
+	flex: 1 1 0;
 	overflow: hidden;
-	box-shadow: var(--drx-shadow-card);
 	cursor: pointer;
-	transition: transform var(--drx-transition-normal), border-color var(--drx-transition-normal), box-shadow var(--drx-transition-normal);
 }
 
 .image-frame:hover {
 	transform: scale(1.03);
 	border-color: var(--drx-color-accent);
 	box-shadow: 0 8px 24px color-mix(in srgb, var(--drx-color-accent) 25%, transparent),
-	            0 12px 30px rgba(0, 0, 0, 0.5);
+				0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
+.image-frame > a,
 .display-image {
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
 	display: block;
 }
 
-.image-overlay {
-	position: absolute;
-	inset: 0;
-	background: var(--drx-color-shadow);
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	opacity: 0;
-	transition: opacity var(--drx-transition-normal);
-}
-
-.image-frame:hover .image-overlay {
-	opacity: 1;
-}
-
-.overlay-icon {
-	color: var(--drx-color-accent);
-	transform: translateY(10px);
-	transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.image-frame:hover .overlay-icon {
-	transform: translateY(0);
+.display-image {
+	object-fit: cover;
 }
 
 .homelab-preview-box {
-	background-color: var(--drx-color-surface);
-	border: var(--drx-border-subtle);
-	border-radius: var(--drx-radius-pill);
 	height: var(--drx-size-bar-height);
-	display: flex;
-	align-items: center;
-	justify-content: center;
 	padding: 0 1.5rem;
-	box-shadow: var(--drx-shadow-card);
-	transition: border-color var(--drx-transition-fast), box-shadow var(--drx-transition-fast);
-}
-
-.homelab-preview-box:hover {
-	border-color: color-mix(in srgb, var(--drx-color-accent) 40%, transparent);
-	box-shadow: var(--drx-shadow-card-hover);
 }
 
 .homelab-services-container {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
 	width: 100%;
 	gap: 0.5rem;
 }
 
-.homelab-service-link {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: var(--drx-color-deactivate);
-	transition: var(--drx-motion-smooth);
-}
-
-.homelab-service-link.online {
+.core-link {
 	color: var(--drx-color-accent);
+	cursor: pointer;
 }
 
-.homelab-service-link.online:hover {
+.core-link:hover {
 	color: color-mix(in srgb, var(--drx-color-accent), var(--drx-color-text) 50%);
 	transform: scale(1.15);
 }
 
-.homelab-service-link.offline {
-	cursor: not-allowed;
-	color: color-mix(in srgb, var(--drx-color-deactivate) 35%, transparent);
-}
-
-.preview-text {
-	color: var(--drx-color-deactivate);
-	text-align: center;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-
 /* ==========================================================================
-   5. FLOATING CONTROLS & UTILITY CONFIGURATION BUTTONS
+   6. FLOATING CONTROLS
    ========================================================================== */
-.settings-btn {
+.floating-btn {
 	position: fixed;
+	z-index: 10;
+}
+
+.top-right {
 	top: 1.5rem;
 	right: 1.5rem;
-	background: none;
-	border: none;
-	color: var(--drx-color-deactivate);
-	cursor: pointer;
-	transition: var(--drx-motion-smooth);
-	z-index: 10;
+}
+
+.bottom-right {
+	bottom: 1.5rem;
+	right: 1.5rem;
 }
 
 .settings-btn:hover {
-	color: var(--drx-color-accent);
 	transform: rotate(45deg);
 }
 
-.help-btn {
-	position: fixed;
-	bottom: 1.5rem;
-	right: 1.5rem;
-	background: none;
-	border: none;
-	color: var(--drx-color-deactivate);
-	cursor: pointer;
-	transition: var(--drx-motion-smooth);
-	z-index: 10;
-}
-
 .help-btn:hover {
-	color: var(--drx-color-accent);
 	transform: scale(1.1);
 }
 
 /* ==========================================================================
-   6. DIALOG MODALS INTERFACES (PREFERENCES & HELP PANELS)
+   7. DIALOG MODALS
    ========================================================================== */
 .config-modal {
-	border: var(--drx-border-subtle);
-	border-radius: var(--drx-radius-card);
-	background-color: var(--drx-color-surface);
 	color: var(--drx-color-text);
 	margin: auto;
 	padding: 2rem;
@@ -434,16 +318,9 @@
 	backdrop-filter: blur(4px);
 }
 
-.modal-content {
-	display: flex;
-	flex-direction: column;
+.modal-content,
+.config-form {
 	gap: 1.25rem;
-}
-
-.modal-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
 }
 
 .modal-title {
@@ -453,16 +330,8 @@
 }
 
 .close-btn {
-	background: none;
-	border: none;
-	color: var(--drx-color-deactivate);
 	font-size: 1.75rem;
-	cursor: pointer;
 	line-height: 1;
-}
-
-.close-btn:hover {
-  color: var(--drx-color-accent);
 }
 
 .modal-divider {
@@ -471,15 +340,7 @@
 	background-color: var(--drx-color-overlay);
 }
 
-.config-form {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-}
-
 .form-group {
-	display: flex;
-	flex-direction: column;
 	gap: 0.5rem;
 }
 
@@ -490,9 +351,6 @@
 
 .form-select {
 	padding: 0.65rem 3rem 0.65rem 1rem;
-	background-color: var(--drx-color-overlay);
-	border: var(--drx-border-subtle);
-	border-radius: var(--drx-radius-element);
 	color: var(--drx-color-text);
 	font-family: var(--drx-font-main);
 	font-size: 0.9rem;
@@ -520,8 +378,6 @@
 }
 
 .help-body {
-	display: flex;
-	flex-direction: column;
 	gap: 1rem;
 }
 
@@ -537,24 +393,16 @@
 }
 
 .help-guide-list {
-	display: flex;
-	flex-direction: column;
 	gap: 0.5rem;
-	padding-left: 0 !important;
 }
 
 .help-guide-list li {
 	color: var(--drx-color-text);
-	display: flex;
-	align-items: center;
 }
 
 .help-key {
-	background-color: var(--drx-color-overlay);
-	border: var(--drx-border-subtle);
 	color: var(--drx-color-accent);
-	padding: 0.5rem 0.5rem;
-	border-radius: var(--drx-border-radius-sm, var(--drx-radius-element));
+	padding: 0.5rem;
 	font-size: 0.8rem;
 	font-family: var(--drx-font-main);
 	margin-right: 0.75rem;
@@ -568,9 +416,6 @@
 	border-color: var(--drx-color-accent);
 }
 
-/* ==========================================================================
-   7. MODAL OVERLAY APPARITION ANIMATIONS
-   ========================================================================== */
 dialog.config-modal[open] {
 	animation: modalReveal 0.4s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
 }

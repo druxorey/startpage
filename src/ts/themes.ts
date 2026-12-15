@@ -6,8 +6,8 @@ export interface ThemeSettings {
 const STORAGE_KEY = 'startpage_theme_preferences';
 
 const defaultSettings: ThemeSettings = {
-	preferredLight: 'latte',
-	preferredDark: 'dracula-dark'
+	preferredLight: 'catppuccin-latte',
+	preferredDark: 'dracula'
 };
 
 export function getThemeSettings(): ThemeSettings {
